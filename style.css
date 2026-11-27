@@ -1,12 +1,6 @@
-/* =====================================================
-   style.css - shared by index.html, manage.html, auth.html
-   Sections: 1 Variables | 2 Base | 3 Navbar | 4 Hero
-             5 Search bar | 6 Recipe cards | 7 Buttons & badges
-             8 Forms | 9 Table | 10 Auth | 11 Footer | 12 Mobile
-   ===================================================== */
+/* Shared stylesheet */
 
-/* ---------- 1. COLOUR & FONT VARIABLES ----------
-   Change a value here and it updates on every page. */
+/* Color and font variables */
 :root {
   --bg: #F7F6F0;            /* page background (ivory) */
   --surface: #FDFCF9;       /* cards, forms, table (warm off-white) */
@@ -25,9 +19,9 @@
   --font-body: "DM Sans", Arial, sans-serif;
 }
 
-/* ---------- 2. BASE STYLES ---------- */
+/* Base styles */
 * {
-  box-sizing: border-box; /* padding is included in element width */
+  box-sizing: border-box;
 }
 
 body {
@@ -53,14 +47,13 @@ a {
   color: var(--primary);
 }
 
-/* Keeps page content centred and not too wide */
 .container {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* ---------- 3. NAVBAR ---------- */
+/* Navbar */
 .site-header {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -103,13 +96,12 @@ a {
   color: var(--text);
 }
 
-/* The link for the page you are currently on */
 .nav-links a.active {
   background: var(--primary);
   color: #FFFFFF;
 }
 
-/* ---------- 4. HERO (compact intro) ---------- */
+/* Hero */
 .hero {
   padding: 48px 0 32px;
   border-bottom: 1px solid var(--border);
@@ -127,7 +119,7 @@ a {
   font-size: 18px;
 }
 
-/* ---------- 5. SEARCH & FILTER BAR ---------- */
+/* Search & filter bar */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -147,14 +139,14 @@ a {
 }
 
 .filter-group.grow {
-  flex: 1;          /* search box takes the leftover space */
+  flex: 1;
   min-width: 220px;
 }
 
-/* ---------- 6. RECIPE CARDS ---------- */
+/* Recipe cards */
 .recipe-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   margin-bottom: 48px;
 }
@@ -228,7 +220,7 @@ a {
   gap: 8px;
 }
 
-/* ---------- 7. BUTTONS & BADGES ---------- */
+/* Buttons & badges */
 .btn {
   display: inline-block;
   padding: 9px 16px;
@@ -248,7 +240,6 @@ a {
   border-color: var(--primary-hover);
 }
 
-/* Outline button: used for secondary actions like Edit / Reset */
 .btn-outline {
   background: transparent;
   color: var(--primary);
@@ -259,7 +250,6 @@ a {
   color: var(--primary-hover);
 }
 
-/* Delete button: red-brown text, uses the Revision colours */
 .btn-delete {
   background: transparent;
   border-color: var(--border);
@@ -276,7 +266,6 @@ a {
   font-size: 13px;
 }
 
-/* Category tag (pale sage pill) */
 .tag {
   display: inline-block;
   padding: 3px 10px;
@@ -286,7 +275,6 @@ a {
   font-size: 13px;
 }
 
-/* Status badges: add one of .approved / .pending / .revision */
 .badge {
   display: inline-block;
   padding: 3px 10px;
@@ -310,7 +298,7 @@ a {
   color: var(--revision-text);
 }
 
-/* ---------- 8. FORMS (shared by all pages) ---------- */
+/* Forms */
 label {
   font-size: 14px;
   font-weight: 500;
@@ -348,7 +336,6 @@ textarea {
   margin-bottom: 16px;
 }
 
-/* Empty by default; JavaScript will write error text inside */
 .error-message {
   min-height: 18px;
   color: var(--revision-text);
@@ -422,7 +409,7 @@ textarea {
   font-size: 13px;
 }
 
-/* ---------- 9. STAFF / ADMIN TABLE ---------- */
+/* Staff / admin table */
 .section-top {
   display: flex;
   justify-content: space-between;
@@ -441,7 +428,6 @@ textarea {
   width: auto;
 }
 
-/* Lets the table scroll sideways on small screens */
 .table-wrapper {
   overflow-x: auto;
 }
@@ -482,10 +468,10 @@ tr:hover td {
   font-size: 13px;
 }
 
-/* ---------- 10. LOGIN & REGISTER PAGE ---------- */
+/* Login & register */
 .auth-wrapper {
   display: grid;
-  grid-template-columns: 1fr 1fr;  /* two cards side by side */
+  grid-template-columns: 1fr 1fr;
   gap: 24px;
   max-width: 880px;
   margin: 48px auto;
@@ -508,7 +494,7 @@ tr:hover td {
   font-size: 14px;
 }
 
-/* ---------- 11. FOOTER ---------- */
+/* Footer */
 .site-footer {
   padding: 24px 0;
   border-top: 1px solid var(--border);
@@ -518,7 +504,7 @@ tr:hover td {
   text-align: center;
 }
 
-/* ---------- 12. POPUP MODAL ---------- */
+/* Popup modal */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -583,15 +569,13 @@ tr:hover td {
   margin-bottom: 20px;
 }
 
-/* ---------- 13. MOBILE (@media) ---------- */
-/* Tablets: recipe grid goes to 2 columns */
+/* Responsive */
 @media (max-width: 900px) {
   .recipe-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Phones: everything stacks into 1 column */
 @media (max-width: 600px) {
   .recipe-grid,
   .auth-wrapper,

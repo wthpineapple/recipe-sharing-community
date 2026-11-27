@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manage Recipes - Recipe Sharing Community</title>
 
-  <!-- Google Fonts: Playfair Display (headings) + DM Sans (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -15,7 +14,7 @@
 </head>
 <body>
 
-  <!-- ===== TOP NAVIGATION BAR ===== -->
+  <!-- Navbar -->
   <header class="site-header">
     <nav class="nav-bar" id="mainNav">
       <a href="index.html" class="logo" id="siteLogo">Recipe Community</a>
@@ -29,28 +28,24 @@
 
   <main class="container">
 
-    <!-- ===== HERO ===== -->
     <section class="hero" id="heroSection">
       <h1>Manage recipes and requests</h1>
       <p>Members can add or edit a recipe. Staff can review submissions and update their status.</p>
     </section>
 
-    <!-- ===== SECTION 1: ADD / EDIT RECIPE FORM ===== -->
+    <!-- Add / edit recipe form -->
     <section class="page-section" id="recipeFormSection">
       <h2>Add or edit a recipe</h2>
       <p class="section-intro">Fill in the details below. New recipes start as Pending until staff approve them.</p>
 
-      <!-- JS: listen for the "submit" event on #recipeForm -->
       <form id="recipeForm">
 
         <div class="form-group">
           <label for="recipeTitle">Recipe title</label>
           <input type="text" id="recipeTitle" name="recipeTitle" required minlength="3" maxlength="80" placeholder="e.g. Masala Omelette Toast">
-          <!-- JS: write the error text inside this span -->
           <span class="error-message" id="titleError"></span>
         </div>
 
-        <!-- Category and prep time sit side by side on desktop -->
         <div class="form-row">
           <div class="form-group">
             <label for="recipeCategory">Category</label>
@@ -108,7 +103,7 @@
       </form>
     </section>
 
-    <!-- ===== SECTION 2: STAFF / ADMIN STATUS & REQUEST TABLE ===== -->
+    <!-- Staff status & request table -->
     <section class="page-section" id="adminSection">
       <div class="section-top">
         <div>
@@ -116,7 +111,6 @@
           <p class="section-intro">Staff and admins can change the status of a submission or delete it.</p>
         </div>
 
-        <!-- Role label: JS can read #roleView to show or hide the action column -->
         <div class="role-switch">
           <label for="roleView">Viewing as</label>
           <select id="roleView">
@@ -140,7 +134,7 @@
             </tr>
           </thead>
 
-          <!-- JS: add or remove <tr> rows inside #statusTableBody -->
+          <!-- Table rows populated by script.js -->
           <tbody id="statusTableBody">
 
             <tr id="row1">
@@ -250,7 +244,7 @@
 
   </main>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- Footer -->
   <footer class="site-footer" id="siteFooter">
     <div class="container">
       <p>Recipe Sharing Community - a college web development project.</p>

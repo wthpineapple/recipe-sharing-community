@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login / Register - Recipe Sharing Community</title>
 
-  <!-- Google Fonts: Playfair Display (headings) + DM Sans (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -15,7 +14,7 @@
 </head>
 <body>
 
-  <!-- ===== TOP NAVIGATION BAR ===== -->
+  <!-- Navbar -->
   <header class="site-header">
     <nav class="nav-bar" id="mainNav">
       <a href="index.html" class="logo" id="siteLogo">Recipe Community</a>
@@ -29,15 +28,13 @@
 
   <main class="container">
 
-    <!-- ===== LOGIN + REGISTER (side by side on desktop, stacked on mobile) ===== -->
     <section class="auth-wrapper" id="authWrapper">
 
-      <!-- ---------- LOGIN CARD ---------- -->
+      <!-- Login -->
       <article class="auth-card" id="loginCard">
         <h2>Log in</h2>
         <p class="section-intro">Welcome back. Enter your details to continue.</p>
 
-        <!-- JS: listen for the "submit" event on #loginForm -->
         <form id="loginForm">
           <div class="form-group">
             <label for="loginEmail">Email</label>
@@ -57,12 +54,11 @@
         <p class="auth-note">New here? Create an account using the form next to this one.</p>
       </article>
 
-      <!-- ---------- REGISTER CARD ---------- -->
+      <!-- Register -->
       <article class="auth-card" id="registerCard">
         <h2>Create an account</h2>
         <p class="section-intro">Join the community and start sharing recipes.</p>
 
-        <!-- JS: listen for the "submit" event on #registerForm -->
         <form id="registerForm">
           <div class="form-group">
             <label for="fullName">Full name</label>
@@ -99,7 +95,7 @@
     </section>
   </main>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- Footer -->
   <footer class="site-footer" id="siteFooter">
     <div class="container">
       <p>Recipe Sharing Community - a college web development project.</p>

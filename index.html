@@ -6,21 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Recipe Sharing Community</title>
 
-  <!-- Google Fonts: Playfair Display (headings) + DM Sans (body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@600;700&display=swap"
     rel="stylesheet">
 
-  <!-- One shared stylesheet for all pages -->
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 
 <body>
 
-  <!-- ===== TOP NAVIGATION BAR ===== -->
+  <!-- Navbar -->
   <header class="site-header">
     <nav class="nav-bar" id="mainNav">
       <a href="index.html" class="logo" id="siteLogo">Recipe Community</a>
@@ -34,22 +30,20 @@
 
   <main class="container">
 
-    <!-- ===== HERO: short introduction ===== -->
+    <!-- Hero section -->
     <section class="hero" id="heroSection">
       <h1>Home cooking, shared one recipe at a time</h1>
       <p>Browse recipes from our members, add your own, and see which ones have been approved by our staff.</p>
     </section>
 
-    <!-- ===== SEARCH & FILTER BAR ===== -->
+    <!-- Search and filter -->
     <section class="filter-bar" id="filterBar" aria-label="Search and filter recipes">
 
-      <!-- JS: read value of #searchInput to filter cards by title/ingredient -->
       <div class="filter-group grow">
         <label for="searchInput">Search</label>
         <input type="text" id="searchInput" placeholder="Search by recipe or ingredient">
       </div>
 
-      <!-- JS: read value of #categoryFilter -->
       <div class="filter-group">
         <label for="categoryFilter">Category</label>
         <select id="categoryFilter">
@@ -61,7 +55,6 @@
         </select>
       </div>
 
-      <!-- JS: read value of #statusFilter -->
       <div class="filter-group">
         <label for="statusFilter">Status</label>
         <select id="statusFilter">
@@ -71,14 +64,11 @@
         </select>
       </div>
 
-      <!-- JS: #searchButton runs the filter, #clearButton resets all fields -->
       <button type="button" class="btn" id="searchButton">Search</button>
       <button type="button" class="btn btn-outline" id="clearButton">Clear</button>
     </section>
 
-    <!-- ===== RECIPE CARD GRID =====
-         JS: each <article> has data-category and data-status attributes
-         so filtering is easy (compare them to the dropdown values). -->
+    <!-- Recipe cards -->
     <section class="recipe-grid" id="recipeGrid" aria-label="Recipe list">
 
       <!-- Card 1 -->
@@ -216,7 +206,7 @@
     </section>
   </main>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- Footer -->
   <footer class="site-footer" id="siteFooter">
     <div class="container">
       <p>Recipe Sharing Community - a college web development project.</p>
