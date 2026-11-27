@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Register - Recipe Sharing Community</title>
+
+  <!-- Google Fonts: Playfair Display (headings) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== TOP NAVIGATION BAR ===== -->
+  <header class="site-header">
+    <nav class="nav-bar" id="mainNav">
+      <a href="index.html" class="logo" id="siteLogo">Recipe Community</a>
+      <ul class="nav-links">
+        <li><a href="index.html" id="navRecipes">Recipes</a></li>
+        <li><a href="manage.html" id="navManage">Manage / Requests</a></li>
+        <li><a href="auth.html" class="active" id="navLogin">Login / Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== LOGIN + REGISTER (side by side on desktop, stacked on mobile) ===== -->
+    <section class="auth-wrapper" id="authWrapper">
+
+      <!-- ---------- LOGIN CARD ---------- -->
+      <article class="auth-card" id="loginCard">
+        <h2>Log in</h2>
+        <p class="section-intro">Welcome back. Enter your details to continue.</p>
+
+        <!-- JS: listen for the "submit" event on #loginForm -->
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" name="loginEmail" required placeholder="you@example.com">
+            <span class="error-message" id="loginEmailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="loginPassword" required minlength="8" placeholder="At least 8 characters">
+            <span class="error-message" id="loginPasswordError"></span>
+          </div>
+
+          <button type="submit" class="btn" id="loginBtn">Log in</button>
+        </form>
+
+        <p class="auth-note">New here? Create an account using the form next to this one.</p>
+      </article>
+
+      <!-- ---------- REGISTER CARD ---------- -->
+      <article class="auth-card" id="registerCard">
+        <h2>Create an account</h2>
+        <p class="section-intro">Join the community and start sharing recipes.</p>
+
+        <!-- JS: listen for the "submit" event on #registerForm -->
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" required minlength="3" maxlength="60" placeholder="e.g. Simran Kaur">
+            <span class="error-message" id="fullNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input type="email" id="registerEmail" name="registerEmail" required placeholder="you@example.com">
+            <span class="error-message" id="registerEmailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input type="password" id="registerPassword" name="registerPassword" required minlength="8" placeholder="At least 8 characters">
+            <span class="error-message" id="registerPasswordError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="userRole">Role</label>
+            <select id="userRole" name="userRole" required>
+              <option value="">Choose a role</option>
+              <option value="member">Member</option>
+              <option value="staff">Staff</option>
+            </select>
+            <span class="error-message" id="userRoleError"></span>
+          </div>
+
+          <button type="submit" class="btn" id="registerBtn">Create account</button>
+        </form>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="container">
+      <p>Recipe Sharing Community - a college web development project.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

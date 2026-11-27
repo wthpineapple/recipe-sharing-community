@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Recipes - Recipe Sharing Community</title>
+
+  <!-- Google Fonts: Playfair Display (headings) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== TOP NAVIGATION BAR ===== -->
+  <header class="site-header">
+    <nav class="nav-bar" id="mainNav">
+      <a href="index.html" class="logo" id="siteLogo">Recipe Community</a>
+      <ul class="nav-links">
+        <li><a href="index.html" id="navRecipes">Recipes</a></li>
+        <li><a href="manage.html" class="active" id="navManage">Manage / Requests</a></li>
+        <li><a href="auth.html" id="navLogin">Login / Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="heroSection">
+      <h1>Manage recipes and requests</h1>
+      <p>Members can add or edit a recipe. Staff can review submissions and update their status.</p>
+    </section>
+
+    <!-- ===== SECTION 1: ADD / EDIT RECIPE FORM ===== -->
+    <section class="page-section" id="recipeFormSection">
+      <h2>Add or edit a recipe</h2>
+      <p class="section-intro">Fill in the details below. New recipes start as Pending until staff approve them.</p>
+
+      <!-- JS: listen for the "submit" event on #recipeForm -->
+      <form id="recipeForm">
+
+        <div class="form-group">
+          <label for="recipeTitle">Recipe title</label>
+          <input type="text" id="recipeTitle" name="recipeTitle" required minlength="3" maxlength="80" placeholder="e.g. Masala Omelette Toast">
+          <!-- JS: write the error text inside this span -->
+          <span class="error-message" id="titleError"></span>
+        </div>
+
+        <!-- Category and prep time sit side by side on desktop -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="recipeCategory">Category</label>
+            <select id="recipeCategory" name="recipeCategory" required>
+              <option value="">Choose a category</option>
+              <option value="breakfast">Breakfast</option>
+              <option value="main-course">Main Course</option>
+              <option value="dessert">Dessert</option>
+              <option value="snacks">Snacks</option>
+            </select>
+            <span class="error-message" id="categoryError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="prepTime">Prep time (minutes)</label>
+            <input type="number" id="prepTime" name="prepTime" required min="1" max="480" placeholder="e.g. 30">
+            <span class="error-message" id="prepTimeError"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="recipeImageFile">Upload recipe photo</label>
+            <input type="file" id="recipeImageFile" name="recipeImageFile" accept="image/*">
+            <span class="error-message" id="imageError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="recipeImageUrl">Or paste image URL</label>
+            <input type="text" id="recipeImageUrl" name="recipeImageUrl" placeholder="https://example.com/photo.jpg">
+          </div>
+        </div>
+
+        <div class="image-preview-box" id="imagePreviewBox">
+          <img id="imagePreview" src="" alt="Recipe photo preview">
+          <button type="button" class="btn btn-small btn-outline" id="clearImageBtn">Remove photo</button>
+        </div>
+
+        <div class="form-group">
+          <label for="ingredients">Ingredients (one per line)</label>
+          <textarea id="ingredients" name="ingredients" rows="5" required minlength="10" placeholder="2 eggs&#10;1 onion, chopped&#10;2 slices of bread"></textarea>
+          <span class="error-message" id="ingredientsError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="instructions">Instructions</label>
+          <textarea id="instructions" name="instructions" rows="6" required minlength="20" placeholder="Describe the steps to make the recipe."></textarea>
+          <span class="error-message" id="instructionsError"></span>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn" id="submitRecipeBtn">Save recipe</button>
+          <button type="reset" class="btn btn-outline" id="resetRecipeBtn">Reset form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== SECTION 2: STAFF / ADMIN STATUS & REQUEST TABLE ===== -->
+    <section class="page-section" id="adminSection">
+      <div class="section-top">
+        <div>
+          <h2>Status and request management</h2>
+          <p class="section-intro">Staff and admins can change the status of a submission or delete it.</p>
+        </div>
+
+        <!-- Role label: JS can read #roleView to show or hide the action column -->
+        <div class="role-switch">
+          <label for="roleView">Viewing as</label>
+          <select id="roleView">
+            <option value="staff">Staff / Admin</option>
+            <option value="member">Member</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="statusTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Photo</th>
+              <th>Recipe / Request</th>
+              <th>Submitted by</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <!-- JS: add or remove <tr> rows inside #statusTableBody -->
+          <tbody id="statusTableBody">
+
+            <tr id="row1">
+              <td>#101</td>
+              <td><img src="gajar-halwa.jpg" alt="Gajar Halwa" class="table-thumb"></td>
+              <td>Gajar Halwa (new recipe)</td>
+              <td>Anjali Verma</td>
+              <td>Member</td>
+              <td><span class="badge pending" id="status1">Pending</span></td>
+              <td>
+                <div class="row-actions">
+                  <select id="statusSelect1" aria-label="Change status for request 101">
+                    <option value="approved">Approved</option>
+                    <option value="pending" selected>Pending</option>
+                    <option value="revision">Revision Needed</option>
+                  </select>
+                  <button type="button" class="btn btn-small" id="updateBtn1">Update</button>
+                  <button type="button" class="btn btn-small btn-delete" id="removeBtn1">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr id="row2">
+              <td>#102</td>
+              <td><img src="aloo-paratha.jpg" alt="Aloo Paratha with Curd" class="table-thumb"></td>
+              <td>Aloo Paratha with Curd (new recipe)</td>
+              <td>Gurleen Kaur</td>
+              <td>Member</td>
+              <td><span class="badge pending" id="status2">Pending</span></td>
+              <td>
+                <div class="row-actions">
+                  <select id="statusSelect2" aria-label="Change status for request 102">
+                    <option value="approved">Approved</option>
+                    <option value="pending" selected>Pending</option>
+                    <option value="revision">Revision Needed</option>
+                  </select>
+                  <button type="button" class="btn btn-small" id="updateBtn2">Update</button>
+                  <button type="button" class="btn btn-small btn-delete" id="removeBtn2">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr id="row3">
+              <td>#103</td>
+              <td><img src="rajma-chawal.jpg" alt="Rajma Chawal" class="table-thumb"></td>
+              <td>Rajma Chawal (edit request)</td>
+              <td>Harpreet Singh</td>
+              <td>Staff</td>
+              <td><span class="badge approved" id="status3">Approved</span></td>
+              <td>
+                <div class="row-actions">
+                  <select id="statusSelect3" aria-label="Change status for request 103">
+                    <option value="approved" selected>Approved</option>
+                    <option value="pending">Pending</option>
+                    <option value="revision">Revision Needed</option>
+                  </select>
+                  <button type="button" class="btn btn-small" id="updateBtn3">Update</button>
+                  <button type="button" class="btn btn-small btn-delete" id="removeBtn3">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr id="row4">
+              <td>#104</td>
+              <td><span class="table-no-photo">No photo</span></td>
+              <td>Chocolate Mug Cake (new recipe)</td>
+              <td>Rohan Mehta</td>
+              <td>Member</td>
+              <td><span class="badge revision" id="status4">Revision Needed</span></td>
+              <td>
+                <div class="row-actions">
+                  <select id="statusSelect4" aria-label="Change status for request 104">
+                    <option value="approved">Approved</option>
+                    <option value="pending">Pending</option>
+                    <option value="revision" selected>Revision Needed</option>
+                  </select>
+                  <button type="button" class="btn btn-small" id="updateBtn4">Update</button>
+                  <button type="button" class="btn btn-small btn-delete" id="removeBtn4">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr id="row5">
+              <td>#105</td>
+              <td><img src="veg-pulao.jpg" alt="Veg Pulao" class="table-thumb"></td>
+              <td>Delete request: Veg Pulao</td>
+              <td>Aman Gill</td>
+              <td>Member</td>
+              <td><span class="badge pending" id="status5">Pending</span></td>
+              <td>
+                <div class="row-actions">
+                  <select id="statusSelect5" aria-label="Change status for request 105">
+                    <option value="approved">Approved</option>
+                    <option value="pending" selected>Pending</option>
+                    <option value="revision">Revision Needed</option>
+                  </select>
+                  <button type="button" class="btn btn-small" id="updateBtn5">Update</button>
+                  <button type="button" class="btn btn-small btn-delete" id="removeBtn5">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="container">
+      <p>Recipe Sharing Community - a college web development project.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

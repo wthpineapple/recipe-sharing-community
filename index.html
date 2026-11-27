@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Sharing Community</title>
+
+  <!-- Google Fonts: Playfair Display (headings) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- One shared stylesheet for all pages -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ===== TOP NAVIGATION BAR ===== -->
+  <header class="site-header">
+    <nav class="nav-bar" id="mainNav">
+      <a href="index.html" class="logo" id="siteLogo">Recipe Community</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active" id="navRecipes">Recipes</a></li>
+        <li><a href="manage.html" id="navManage">Manage / Requests</a></li>
+        <li><a href="auth.html" id="navLogin">Login / Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== HERO: short introduction ===== -->
+    <section class="hero" id="heroSection">
+      <h1>Home cooking, shared one recipe at a time</h1>
+      <p>Browse recipes from our members, add your own, and see which ones have been approved by our staff.</p>
+    </section>
+
+    <!-- ===== SEARCH & FILTER BAR ===== -->
+    <section class="filter-bar" id="filterBar" aria-label="Search and filter recipes">
+
+      <!-- JS: read value of #searchInput to filter cards by title/ingredient -->
+      <div class="filter-group grow">
+        <label for="searchInput">Search</label>
+        <input type="text" id="searchInput" placeholder="Search by recipe or ingredient">
+      </div>
+
+      <!-- JS: read value of #categoryFilter -->
+      <div class="filter-group">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+          <option value="breakfast">Breakfast</option>
+          <option value="main-course">Main Course</option>
+          <option value="dessert">Dessert</option>
+          <option value="snacks">Snacks</option>
+        </select>
+      </div>
+
+      <!-- JS: read value of #statusFilter -->
+      <div class="filter-group">
+        <label for="statusFilter">Status</label>
+        <select id="statusFilter">
+          <option value="all">All</option>
+          <option value="approved">Approved</option>
+          <option value="pending">Pending</option>
+        </select>
+      </div>
+
+      <!-- JS: #searchButton runs the filter, #clearButton resets all fields -->
+      <button type="button" class="btn" id="searchButton">Search</button>
+      <button type="button" class="btn btn-outline" id="clearButton">Clear</button>
+    </section>
+
+    <!-- ===== RECIPE CARD GRID =====
+         JS: each <article> has data-category and data-status attributes
+         so filtering is easy (compare them to the dropdown values). -->
+    <section class="recipe-grid" id="recipeGrid" aria-label="Recipe list">
+
+      <!-- Card 1 -->
+      <article class="recipe-card" id="recipeCard1" data-category="breakfast" data-status="approved">
+        <div class="card-image"><img src="masala-omelette.jpg" alt="Masala Omelette Toast"></div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag">Breakfast</span>
+            <span class="badge approved">Approved</span>
+          </div>
+          <h3>Masala Omelette Toast</h3>
+          <p class="card-desc">Fluffy eggs with onion, green chilli and coriander, served on buttered toast.</p>
+          <div class="card-meta">
+            <span>15 min</span>
+            <span>By Simran Kaur</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-small" id="viewBtn1">View</button>
+            <button type="button" class="btn btn-small btn-outline" id="editBtn1">Edit</button>
+            <button type="button" class="btn btn-small btn-delete" id="deleteBtn1">Delete</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="recipe-card" id="recipeCard2" data-category="main-course" data-status="approved">
+        <div class="card-image"><img src="rajma-chawal.jpg" alt="Punjabi Rajma Chawal"></div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag">Main Course</span>
+            <span class="badge approved">Approved</span>
+          </div>
+          <h3>Punjabi Rajma Chawal</h3>
+          <p class="card-desc">Slow-cooked kidney beans in a thick tomato gravy, served over steamed rice.</p>
+          <div class="card-meta">
+            <span>50 min</span>
+            <span>By Harpreet Singh</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-small" id="viewBtn2">View</button>
+            <button type="button" class="btn btn-small btn-outline" id="editBtn2">Edit</button>
+            <button type="button" class="btn btn-small btn-delete" id="deleteBtn2">Delete</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="recipe-card" id="recipeCard3" data-category="dessert" data-status="pending">
+        <div class="card-image"><img src="gajar-halwa.jpg" alt="Gajar Halwa"></div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag">Dessert</span>
+            <span class="badge pending">Pending</span>
+          </div>
+          <h3>Gajar Halwa</h3>
+          <p class="card-desc">Grated carrots cooked in milk and ghee, finished with cardamom and almonds.</p>
+          <div class="card-meta">
+            <span>40 min</span>
+            <span>By Anjali Verma</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-small" id="viewBtn3">View</button>
+            <button type="button" class="btn btn-small btn-outline" id="editBtn3">Edit</button>
+            <button type="button" class="btn btn-small btn-delete" id="deleteBtn3">Delete</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="recipe-card" id="recipeCard4" data-category="snacks" data-status="approved">
+        <div class="card-image"><img src="paneer-tikka.jpg" alt="Paneer Tikka Bites"></div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag">Snacks</span>
+            <span class="badge approved">Approved</span>
+          </div>
+          <h3>Paneer Tikka Bites</h3>
+          <p class="card-desc">Paneer cubes marinated in spiced yogurt and pan-grilled until golden.</p>
+          <div class="card-meta">
+            <span>25 min</span>
+            <span>By Rohan Mehta</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-small" id="viewBtn4">View</button>
+            <button type="button" class="btn btn-small btn-outline" id="editBtn4">Edit</button>
+            <button type="button" class="btn btn-small btn-delete" id="deleteBtn4">Delete</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="recipe-card" id="recipeCard5" data-category="breakfast" data-status="pending">
+        <div class="card-image"><img src="aloo-paratha.jpg" alt="Aloo Paratha with Curd"></div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag">Breakfast</span>
+            <span class="badge pending">Pending</span>
+          </div>
+          <h3>Aloo Paratha with Curd</h3>
+          <p class="card-desc">Whole wheat flatbread stuffed with spiced mashed potato, cooked on a hot tawa.</p>
+          <div class="card-meta">
+            <span>30 min</span>
+            <span>By Gurleen Kaur</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-small" id="viewBtn5">View</button>
+            <button type="button" class="btn btn-small btn-outline" id="editBtn5">Edit</button>
+            <button type="button" class="btn btn-small btn-delete" id="deleteBtn5">Delete</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="recipe-card" id="recipeCard6" data-category="main-course" data-status="approved">
+        <div class="card-image"><img src="veg-pulao.jpg" alt="One-Pot Veg Pulao"></div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag">Main Course</span>
+            <span class="badge approved">Approved</span>
+          </div>
+          <h3>One-Pot Veg Pulao</h3>
+          <p class="card-desc">Basmati rice cooked with peas, carrots and whole spices in a single pan.</p>
+          <div class="card-meta">
+            <span>35 min</span>
+            <span>By Aman Gill</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-small" id="viewBtn6">View</button>
+            <button type="button" class="btn btn-small btn-outline" id="editBtn6">Edit</button>
+            <button type="button" class="btn btn-small btn-delete" id="deleteBtn6">Delete</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="container">
+      <p>Recipe Sharing Community - a college web development project.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
