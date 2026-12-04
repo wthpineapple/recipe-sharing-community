@@ -1,25 +1,25 @@
-/* Shared stylesheet */
-
-/* Color and font variables */
 :root {
-  --bg: #F7F6F0;            /* page background (ivory) */
-  --surface: #FDFCF9;       /* cards, forms, table (warm off-white) */
-  --surface-alt: #E4ECE3;   /* tags, subtle highlights (pale sage) */
-  --border: #CDD9CC;        /* all borders (soft sage) */
-  --primary: #4A6555;       /* buttons, active nav (muted forest sage) */
-  --primary-hover: #384E41; /* button hover (deep forest sage) */
-  --text: #1F2B24;          /* main text */
-  --text-muted: #5A6B60;    /* secondary text */
+  --bg: #F7F6F0;
+  --surface: #FDFCF9;
+  --surface-alt: #E4ECE3;
+  --border: #CDD9CC;
+  --primary: #4A6555;
+  --primary-hover: #384E41;
+  --text: #1F2B24;
+  --text-muted: #5A6B60;
 
-  --approved-bg: #DCEADF;  --approved-text: #285438;
-  --pending-bg: #F3EBD3;   --pending-text: #7A5C1B;
-  --revision-bg: #F2DFDC;  --revision-text: #80362B;
+  --approved-bg: #DCEADF;
+  --approved-text: #285438;
+  --pending-bg: #F3EBD3;
+  --pending-text: #7A5C1B;
+  --revision-bg: #F2DFDC;
+  --revision-text: #80362B;
 
   --font-heading: "Playfair Display", Georgia, serif;
   --font-body: "DM Sans", Arial, sans-serif;
 }
 
-/* Base styles */
+
 * {
   box-sizing: border-box;
 }
@@ -33,7 +33,9 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-heading);
   line-height: 1.25;
   margin: 0 0 12px;
@@ -53,7 +55,7 @@ a {
   padding: 0 24px;
 }
 
-/* Navbar */
+
 .site-header {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -182,7 +184,7 @@ a {
 }
 
 .card-body {
-  flex: 1;                 /* pushes the buttons to the bottom */
+  flex: 1;
   display: flex;
   flex-direction: column;
   padding: 20px;
@@ -220,7 +222,7 @@ a {
   gap: 8px;
 }
 
-/* Buttons & badges */
+
 .btn {
   display: inline-block;
   padding: 9px 16px;
@@ -438,7 +440,8 @@ table {
   font-size: 15px;
 }
 
-th, td {
+th,
+td {
   padding: 12px;
   border-bottom: 1px solid var(--border);
   text-align: left;
@@ -468,7 +471,7 @@ tr:hover td {
   font-size: 13px;
 }
 
-/* Login & register */
+
 .auth-wrapper {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -494,7 +497,7 @@ tr:hover td {
   font-size: 14px;
 }
 
-/* Footer */
+
 .site-footer {
   padding: 24px 0;
   border-top: 1px solid var(--border);
@@ -504,7 +507,7 @@ tr:hover td {
   text-align: center;
 }
 
-/* Popup modal */
+
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -577,6 +580,7 @@ tr:hover td {
 }
 
 @media (max-width: 600px) {
+
   .recipe-grid,
   .auth-wrapper,
   .form-row {
