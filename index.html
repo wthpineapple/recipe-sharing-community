@@ -16,7 +16,7 @@
 
 <body>
 
-  <!-- Navbar -->
+
   <header class="site-header">
     <nav class="nav-bar" id="mainNav">
       <a href="index.html" class="logo" id="siteLogo">Recipe Community</a>
@@ -30,13 +30,13 @@
 
   <main class="container">
 
-    <!-- Hero section -->
+
     <section class="hero" id="heroSection">
       <h1>Home cooking, shared one recipe at a time</h1>
       <p>Browse recipes from our members, add your own, and see which ones have been approved by our staff.</p>
     </section>
 
-    <!-- Search and filter -->
+
     <section class="filter-bar" id="filterBar" aria-label="Search and filter recipes">
 
       <div class="filter-group grow">
@@ -68,10 +68,10 @@
       <button type="button" class="btn btn-outline" id="clearButton">Clear</button>
     </section>
 
-    <!-- Recipe cards -->
+
     <section class="recipe-grid" id="recipeGrid" aria-label="Recipe list">
 
-      <!-- Card 1 -->
+
       <article class="recipe-card" id="recipeCard1" data-category="breakfast" data-status="approved">
         <div class="card-image"><img src="masala-omelette.jpg" alt="Masala Omelette Toast"></div>
         <div class="card-body">
@@ -93,7 +93,7 @@
         </div>
       </article>
 
-      <!-- Card 2 -->
+
       <article class="recipe-card" id="recipeCard2" data-category="main-course" data-status="approved">
         <div class="card-image"><img src="rajma-chawal.jpg" alt="Punjabi Rajma Chawal"></div>
         <div class="card-body">
@@ -115,7 +115,7 @@
         </div>
       </article>
 
-      <!-- Card 3 -->
+
       <article class="recipe-card" id="recipeCard3" data-category="dessert" data-status="pending">
         <div class="card-image"><img src="gajar-halwa.jpg" alt="Gajar Halwa"></div>
         <div class="card-body">
@@ -137,7 +137,7 @@
         </div>
       </article>
 
-      <!-- Card 4 -->
+
       <article class="recipe-card" id="recipeCard4" data-category="snacks" data-status="approved">
         <div class="card-image"><img src="paneer-tikka.jpg" alt="Paneer Tikka Bites"></div>
         <div class="card-body">
@@ -157,56 +157,54 @@
             <button type="button" class="btn btn-small btn-delete" id="deleteBtn4">Delete</button>
           </div>
         </div>
-      </article>
 
-      <!-- Card 5 -->
-      <article class="recipe-card" id="recipeCard5" data-category="breakfast" data-status="pending">
-        <div class="card-image"><img src="aloo-paratha.jpg" alt="Aloo Paratha with Curd"></div>
-        <div class="card-body">
-          <div class="card-tags">
-            <span class="tag">Breakfast</span>
-            <span class="badge pending">Pending</span>
+        <article class="recipe-card" id="recipeCard5" data-category="breakfast" data-status="pending">
+          <div class="card-image"><img src="aloo-paratha.jpg" alt="Aloo Paratha with Curd"></div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag">Breakfast</span>
+              <span class="badge pending">Pending</span>
+            </div>
+            <h3>Aloo Paratha with Curd</h3>
+            <p class="card-desc">Whole wheat flatbread stuffed with spiced mashed potato, cooked on a hot tawa.</p>
+            <div class="card-meta">
+              <span>30 min</span>
+              <span>By Gurleen Kaur</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-small" id="viewBtn5">View</button>
+              <button type="button" class="btn btn-small btn-outline" id="editBtn5">Edit</button>
+              <button type="button" class="btn btn-small btn-delete" id="deleteBtn5">Delete</button>
+            </div>
           </div>
-          <h3>Aloo Paratha with Curd</h3>
-          <p class="card-desc">Whole wheat flatbread stuffed with spiced mashed potato, cooked on a hot tawa.</p>
-          <div class="card-meta">
-            <span>30 min</span>
-            <span>By Gurleen Kaur</span>
-          </div>
-          <div class="card-actions">
-            <button type="button" class="btn btn-small" id="viewBtn5">View</button>
-            <button type="button" class="btn btn-small btn-outline" id="editBtn5">Edit</button>
-            <button type="button" class="btn btn-small btn-delete" id="deleteBtn5">Delete</button>
-          </div>
-        </div>
-      </article>
+        </article>
 
-      <!-- Card 6 -->
-      <article class="recipe-card" id="recipeCard6" data-category="main-course" data-status="approved">
-        <div class="card-image"><img src="veg-pulao.jpg" alt="One-Pot Veg Pulao"></div>
-        <div class="card-body">
-          <div class="card-tags">
-            <span class="tag">Main Course</span>
-            <span class="badge approved">Approved</span>
+
+        <article class="recipe-card" id="recipeCard6" data-category="main-course" data-status="approved">
+          <div class="card-image"><img src="veg-pulao.jpg" alt="One-Pot Veg Pulao"></div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag">Main Course</span>
+              <span class="badge approved">Approved</span>
+            </div>
+            <h3>One-Pot Veg Pulao</h3>
+            <p class="card-desc">Basmati rice cooked with peas, carrots and whole spices in a single pan.</p>
+            <div class="card-meta">
+              <span>35 min</span>
+              <span>By Aman Gill</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-small" id="viewBtn6">View</button>
+              <button type="button" class="btn btn-small btn-outline" id="editBtn6">Edit</button>
+              <button type="button" class="btn btn-small btn-delete" id="deleteBtn6">Delete</button>
+            </div>
           </div>
-          <h3>One-Pot Veg Pulao</h3>
-          <p class="card-desc">Basmati rice cooked with peas, carrots and whole spices in a single pan.</p>
-          <div class="card-meta">
-            <span>35 min</span>
-            <span>By Aman Gill</span>
-          </div>
-          <div class="card-actions">
-            <button type="button" class="btn btn-small" id="viewBtn6">View</button>
-            <button type="button" class="btn btn-small btn-outline" id="editBtn6">Edit</button>
-            <button type="button" class="btn btn-small btn-delete" id="deleteBtn6">Delete</button>
-          </div>
-        </div>
-      </article>
+        </article>
 
     </section>
   </main>
 
-  <!-- Footer -->
+
   <footer class="site-footer" id="siteFooter">
     <div class="container">
       <p>Recipe Sharing Community - a college web development project.</p>
